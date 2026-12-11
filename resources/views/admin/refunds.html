@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Zwroty Przelewy24</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 2rem; color: #1f1f1f; }
+        table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+        th, td { border-bottom: 1px solid #e0e0e0; padding: .5rem; text-align: left; vertical-align: top; }
+        .final { color: #2e7d32; }
+        .open { color: #b26a00; }
+        .flash { background: #e8f5e9; padding: .75rem; border-radius: .5rem; }
+        code { font-size: .8rem; }
+    </style>
+</head>
+<body>
+<h1>Zwroty Przelewy24</h1>
+{% if status %}<p class="flash">{{ status }}</p>{% endif %}
+{% if rows %}
+<table>
+    <thead>
+    <tr><th>Zamówienie</th><th>Zwrot</th><th>Kwota</th><th>requestId</th><th>Stan</th><th>Próby</th><th>Komunikat</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for row in rows %}
+    <tr>
+        <td>{{ row.order }}</td>
+        <td>{{ row.refund_id }}</td>
+        <td>{{ row.amount }}</td>
+        <td><code>{{ row.request_id }}</code></td>
+        <td class="{{ 'final' if row.is_final else 'open' }}">{{ row.state }}</td>
+        <td>{{ row.attempts }}</td>
+        <td>{{ row.operator_message or '' }}{% if row.last_error %}<br><small>{{ row.last_error }}</small>{% endif %}</td>
+        <td>
+            {% if not row.is_final %}
+            <form method="post" action="{{ row.check_url }}">
+                {{ csrf_field() }}
+                <button>Sprawdź u operatora</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Brak zwrotów wysłanych przez Przelewy24.</p>
+{% endif %}
+</body>
+</html>

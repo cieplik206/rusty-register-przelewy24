@@ -1,0 +1,34 @@
+[package]
+name = "rusty-register-przelewy24"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Przelewy24 payment method for Rusty Register storefronts."
+license = "MIT"
+repository = "https://github.com/cieplik206/rusty-register-przelewy24"
+documentation = "https://docs.rs/rusty-register-przelewy24"
+readme = "README.md"
+keywords = ["przelewy24", "payments", "ecommerce", "rusty-register", "laravel-rust"]
+categories = ["web-programming", "finance"]
+include = [
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/build.rs",
+    "/README.md",
+    "/LICENSE",
+    "/.env.example",
+    "/src/**",
+    "/database/**",
+    "/resources/**",
+    "/public/**",
+]
+
+[dependencies]
+rusty-register = { version = "0.1.0", git = "https://github.com/cieplik206/rusty-register.git", branch = "main" }
+laravel-rust = { version = "0.3", features = ["database-postgres"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+hex = "0.4"
+thiserror = "2"
+tracing = "0.1"

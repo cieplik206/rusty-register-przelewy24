@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Symulator Przelewy24</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #fff8e1; color: #1f1f1f; margin: 0; }
+        main { max-width: 32rem; margin: 4rem auto; background: #fff; padding: 2rem; border-radius: .75rem; border: 2px dashed #e0a800; }
+        h1 { font-size: 1.4rem; margin-top: 0; }
+        button { padding: .75rem 1.25rem; border-radius: .5rem; border: 0; cursor: pointer; margin-right: .5rem; }
+        .paid { background: #2e7d32; color: #fff; }
+        .failed { background: #c62828; color: #fff; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Symulator Przelewy24 (tryb lokalny)</h1>
+    <p>Zamówienie {{ order_number }}, kwota {{ amount }}.</p>
+    <p>To nie jest bramka płatności. Wybór poniżej tylko sprawdza powrót do sklepu: nie tworzy faktury ani transakcji i nie rozlicza zamówienia.</p>
+    <form method="post" action="{{ action }}">
+        {{ csrf_field() }}
+        <button class="paid" name="result" value="paid">Symuluj płatność</button>
+        <button class="failed" name="result" value="failed">Symuluj porzucenie</button>
+    </form>
+</main>
+</body>
+</html>

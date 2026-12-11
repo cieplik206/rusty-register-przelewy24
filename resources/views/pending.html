@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Zamówienie {{ order_number }}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #f6f6f6; color: #1f1f1f; margin: 0; }
+        main { max-width: 32rem; margin: 4rem auto; background: #fff; padding: 2rem; border-radius: .75rem; }
+        h1 { font-size: 1.4rem; margin-top: 0; }
+        .button { display: inline-block; background: #d13239; color: #fff; padding: .75rem 1.25rem; border-radius: .5rem; text-decoration: none; }
+        .note { color: #5c5c5c; font-size: .9rem; }
+    </style>
+</head>
+<body>
+<main>
+    {% if canceled %}
+        <h1>Zamówienie {{ order_number }} zostało anulowane</h1>
+        <p>Jeśli mimo to zapłaciłeś, skontaktuj się ze sklepem: wpłata zostanie rozliczona.</p>
+    {% else %}
+        <h1>Zamówienie {{ order_number }} czeka na płatność</h1>
+        <p>Do zapłaty: <strong>{{ amount }}</strong>.</p>
+        <p>Jeśli płatność się powiodła, potwierdzenie od Przelewy24 dotrze za chwilę i zamówienie przejdzie do realizacji. Możesz odświeżyć tę stronę.</p>
+        {% if simulated %}
+            <p class="note">Tryb symulatora: symulowana płatność niczego nie rozlicza.</p>
+        {% endif %}
+        <p><a class="button" href="{{ retry_url }}">Zapłać przez Przelewy24</a></p>
+    {% endif %}
+</main>
+</body>
+</html>
